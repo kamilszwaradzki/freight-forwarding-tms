@@ -1,0 +1,43 @@
+# Layer rules, the same in every module.
+# Domain depends on nothing outside Domain (Shared kernel value objects are Domain too).
+# Module dependencies are checked separately: deptrac.modules.yaml.
+deptrac:
+  paths:
+    - ./src
+  exclude_files:
+    - '#.*Kernel\.php$#'
+  layers:
+    - name: Domain
+      collectors:
+        - type: directory
+          value: src/[^/]+/Domain/.*
+    - name: Application
+      collectors:
+        - type: directory
+          value: src/[^/]+/Application/.*
+    - name: Infrastructure
+      collectors:
+        - type: directory
+          value: src/[^/]+/Infrastructure/.*
+    - name: UI
+      collectors:
+        - type: directory
+          value: src/[^/]+/UI/.*
+    - name: Vendor
+      collectors:
+        - type: composer
+          composerPath: composer.json
+          composerLockPath: composer.lock
+          private: true
+  ruleset:
+    Domain: ~
+    Application:
+      - Domain
+    Infrastructure:
+      - Domain
+      - Application
+      - Vendor
+    UI:
+      - Application
+      - Domain
+      - Vendor

@@ -1,0 +1,10 @@
+# Controllers live in each module's UI layer (src/<Module>/UI/Http).
+controllers:
+    resource:
+        path: ../src/
+        namespace: App
+    type: attribute
+    prefix: /api
+    exclude:
+        - '../src/*/Domain/'
+        - '../src/*/Infrastructure/'

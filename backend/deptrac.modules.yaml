@@ -1,0 +1,74 @@
+# Module dependencies. Every module may use Shared and nothing else.
+# Each new dependency between modules is added here explicitly, with a one-line reason.
+deptrac:
+  paths:
+    - ./src
+  exclude_files:
+    - '#.*Kernel\.php$#'
+  layers:
+    - name: Shared
+      collectors:
+        - type: directory
+          value: src/Shared/.*
+    - name: Identity
+      collectors:
+        - type: directory
+          value: src/Identity/.*
+    - name: Customers
+      collectors:
+        - type: directory
+          value: src/Customers/.*
+    - name: Carriers
+      collectors:
+        - type: directory
+          value: src/Carriers/.*
+    - name: Orders
+      collectors:
+        - type: directory
+          value: src/Orders/.*
+    - name: Offers
+      collectors:
+        - type: directory
+          value: src/Offers/.*
+    - name: Execution
+      collectors:
+        - type: directory
+          value: src/Execution/.*
+    - name: Documents
+      collectors:
+        - type: directory
+          value: src/Documents/.*
+    - name: Finance
+      collectors:
+        - type: directory
+          value: src/Finance/.*
+    - name: Integrations
+      collectors:
+        - type: directory
+          value: src/Integrations/.*
+    - name: Audit
+      collectors:
+        - type: directory
+          value: src/Audit/.*
+  ruleset:
+    Shared: ~
+    Identity:
+      - Shared
+    Customers:
+      - Shared
+    Carriers:
+      - Shared
+    Orders:
+      - Shared
+    Offers:
+      - Shared
+    Execution:
+      - Shared
+    Documents:
+      - Shared
+    Finance:
+      - Shared
+    Integrations:
+      - Shared
+    Audit:
+      - Shared

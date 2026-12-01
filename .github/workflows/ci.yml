@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.check.outputs.backend }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: echo "backend=$([ -f backend/composer.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  backend:
+    # Skipped until `make init` has generated backend/composer.json.
+    needs: detect
+    if: needs.detect.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: tms
+          POSTGRES_USER: tms
+          POSTGRES_PASSWORD: tms
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tms"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql://tms:tms@localhost:5432/tms?serverVersion=17&charset=utf8
+      MESSENGER_TRANSPORT_DSN: in-memory://
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, intl, bcmath
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: Coding standard
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff
+      - name: Warm up dev container for PHPStan
+        run: APP_ENV=dev php bin/console cache:warmup
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - name: Deptrac (layer rules)
+        run: vendor/bin/deptrac analyse --no-progress
+      - name: Deptrac (module dependencies)
+        run: vendor/bin/deptrac analyse --no-progress --config-file=deptrac.modules.yaml
+      - name: Database
+        run: |
+          php bin/console doctrine:database:create --if-not-exists
+          php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
+          php bin/console doctrine:schema:validate
+      - name: Tests
+        run: vendor/bin/phpunit
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm audit --audit-level=high
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secrets in git history (gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
+            detect --source=/repo --redact --no-banner
+      - name: SAST (Semgrep)
+        run: |
+          docker run --rm -v "$PWD:/src" semgrep/semgrep \
+            semgrep scan --config p/php --config p/owasp-top-ten --config p/secrets \
+            --metrics=off --error /src
+      - name: Vulnerable dependencies (Trivy)
+        run: |
+          docker run --rm -v "$PWD:/src" aquasec/trivy:latest \
+            fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /src
+      - name: composer audit
+        if: hashFiles('backend/composer.lock') != ''
+        working-directory: backend
+        run: composer audit --locked

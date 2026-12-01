@@ -1,0 +1,13 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            # Domain models and value objects are plain PHP, created by the domain, not by the container.
+            - '../src/*/Domain/Model/'
