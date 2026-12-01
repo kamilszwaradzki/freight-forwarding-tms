@@ -14,12 +14,11 @@ jobs:
     outputs:
       backend: ${{ steps.check.outputs.backend }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: check
         run: echo "backend=$([ -f backend/composer.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
   backend:
-    # Skipped until `make init` has generated backend/composer.json.
     needs: detect
     if: needs.detect.outputs.backend == 'true'
     runs-on: ubuntu-latest
@@ -43,8 +42,8 @@ jobs:
       DATABASE_URL: postgresql://tms:tms@localhost:5432/tms?serverVersion=17&charset=utf8
       MESSENGER_TRANSPORT_DSN: in-memory://
     steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
           extensions: pdo_pgsql, intl, bcmath
@@ -74,8 +73,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -87,7 +86,7 @@ jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Secrets in git history (gitleaks)
