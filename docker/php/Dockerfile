@@ -1,4 +1,4 @@
-FROM php:8.4.27-fpm-alpine3.24
+FROM php:8.4.28-fpm-alpine3.24
 
 COPY --from=ghcr.io/mlocati/php-extension-installer:2.13.2 /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions pdo_pgsql intl opcache zip bcmath
