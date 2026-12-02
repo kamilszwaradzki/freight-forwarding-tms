@@ -11,61 +11,51 @@ doctrine:
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Identity/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Identity\Domain\Model'
-                alias: Identity
             Customers:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Customers/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Customers\Domain\Model'
-                alias: Customers
             Carriers:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Carriers/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Carriers\Domain\Model'
-                alias: Carriers
             Orders:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Orders/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Orders\Domain\Model'
-                alias: Orders
             Offers:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Offers/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Offers\Domain\Model'
-                alias: Offers
             Execution:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Execution/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Execution\Domain\Model'
-                alias: Execution
             Documents:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Documents/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Documents\Domain\Model'
-                alias: Documents
             Finance:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Finance/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Finance\Domain\Model'
-                alias: Finance
             Integrations:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Integrations/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Integrations\Domain\Model'
-                alias: Integrations
             Audit:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Audit/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Audit\Domain\Model'
-                alias: Audit
 
 when@test:
     doctrine:

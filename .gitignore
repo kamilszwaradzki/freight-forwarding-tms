@@ -1,4 +1,5 @@
-.env
+/.env
+/backend/.env.dev
 .idea/
 .vscode/
 .DS_Store

@@ -6,21 +6,19 @@ set -euo pipefail
 
 cd /app
 
-if [ -f backend/composer.json ]; then
-    echo "backend/composer.json already exists, nothing to do."
-    exit 0
+# Safe to re-run: the skeleton is created once, the package steps are idempotent.
+if [ ! -f backend/composer.json ]; then
+    rm -rf /tmp/skeleton
+    composer create-project symfony/skeleton:"7.4.*" /tmp/skeleton --no-interaction
+    rsync -a --ignore-existing /tmp/skeleton/ backend/
+    rm -rf /tmp/skeleton
 fi
-
-rm -rf /tmp/skeleton
-composer create-project symfony/skeleton:"7.4.*" /tmp/skeleton --no-interaction
-
-rsync -a --ignore-existing /tmp/skeleton/ backend/
-rm -rf /tmp/skeleton
 
 cd backend
 
 # Infrastructure lives in the root docker-compose.yml, not in recipe-generated compose files.
 composer config extra.symfony.docker false
+composer config --no-plugins allow-plugins.phpstan/extension-installer true
 
 composer require --no-interaction \
     symfony/orm-pack \

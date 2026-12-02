@@ -23,12 +23,17 @@ deptrac:
       collectors:
         - type: directory
           value: src/[^/]+/UI/.*
+    # Every namespaced class outside App\ (Symfony, Doctrine, PSR, ...). Global PHP classes
+    # like DateTimeImmutable or RuntimeException are not vendor and are allowed everywhere.
     - name: Vendor
       collectors:
-        - type: composer
-          composerPath: composer.json
-          composerLockPath: composer.lock
-          private: true
+        - type: bool
+          must:
+            - type: classLike
+              value: '^[A-Za-z0-9_]+\\'
+          must_not:
+            - type: classLike
+              value: '^App\\'
   ruleset:
     Domain: ~
     Application:

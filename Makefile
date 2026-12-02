@@ -5,7 +5,7 @@ export GID := $(shell id -g)
 
 PHP = $(DC) exec php
 
-.PHONY: env up down init sh migrate test stan cs cs-fix deptrac qa audit worker logs
+.PHONY: env up down init sh migrate test test-db stan cs cs-fix deptrac qa audit worker logs
 
 env:
 	cp -n .env.example .env || true
@@ -28,8 +28,12 @@ migrate:
 worker:
 	$(DC) --profile worker up -d worker
 
-test:
+test: test-db
 	$(PHP) vendor/bin/phpunit
+
+test-db:
+	$(PHP) php bin/console doctrine:database:create --env=test --if-not-exists --no-interaction
+	$(PHP) php bin/console doctrine:migrations:migrate --env=test --no-interaction --allow-no-migration
 
 stan:
 	$(PHP) vendor/bin/phpstan analyse --memory-limit=1G
