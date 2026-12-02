@@ -26,7 +26,7 @@ Details: [docs/domain/demo-scenario.md](docs/domain/demo-scenario.md)
 | --- | --- |
 | Backend | PHP 8.4, Symfony 7.4 LTS, Doctrine ORM (XML mapping), Symfony Messenger (Doctrine transport) |
 | Database | PostgreSQL 17 |
-| Frontend | Vue 3, TypeScript, PrimeVue, Pinia, Vite |
+| Frontend | Vue 3, TypeScript, Vuetify, Pinia, Vite |
 | Quality | PHPUnit (unit / integration / security suites), PHPStan, Deptrac, PHP CS Fixer |
 | Security in CI | Semgrep, gitleaks, Trivy, composer audit, npm audit, Dependabot |
 | Runtime | Docker Compose, nginx as single origin for SPA and API |

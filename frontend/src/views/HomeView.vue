@@ -1,22 +1,7 @@
-<script setup lang="ts">
-import Card from 'primevue/card'
-</script>
-
 <template>
-  <main class="page">
-    <Card>
-      <template #title>Freight Forwarding TMS</template>
-      <template #content>
-        <p>Transport management for asset-light freight forwarders.</p>
-      </template>
-    </Card>
-  </main>
+  <v-main>
+    <v-container max-width="960">
+      <v-card title="Freight Forwarding TMS" text="Transport management for asset-light freight forwarders." />
+    </v-container>
+  </v-main>
 </template>
-
-<style scoped>
-.page {
-  max-width: 960px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
-</style>
