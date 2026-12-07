@@ -34,6 +34,7 @@ test: test-db
 test-db:
 	$(PHP) php bin/console doctrine:database:create --env=test --if-not-exists --no-interaction
 	$(PHP) php bin/console doctrine:migrations:migrate --env=test --no-interaction --allow-no-migration
+	$(PHP) php bin/console doctrine:schema:validate --env=test
 
 stan:
 	$(PHP) vendor/bin/phpstan analyse --memory-limit=1G
