@@ -5,7 +5,7 @@ TMS (Transportmanagementsystem) für kleine, „asset-light“ aufgestellte Sped
 
 Das System deckt einen Auftrag von Anfang bis Ende ab: Kundenauftrag, Angebote von Frachtführern, Auftragsvergabe, Statusverfolgung, Abliefernachweis (Proof of Delivery, POD), Erlöse, Frachtkosten und Marge – inklusive einer lückenlosen Historie (Audit Trail).
 
-> **Status: Frühes Grundgerüst.** Aktuell vorhanden sind: Docker-Setup, CI-Pipeline, QA-Konfigurationen (PHPStan, Deptrac, PHP CS Fixer), ein Grundgerüst für das Vue-Frontend sowie Design-Dokumente (ADRs, Domänenmodell, Bedrohungsmodell). Es existiert noch kein fachlicher Domänencode. Sofern nicht anders angegeben, beschreiben alle folgenden Punkte den Zielzustand, nicht den aktuellen Stand.
+> **Status: Frühe Entwicklungsphase.** Aktuell vorhanden sind: Docker-Setup, CI-Pipeline, QA-Konfigurationen (PHPStan, Deptrac, PHP CS Fixer), ein Grundgerüst für das Vue-Frontend, Design-Dokumente (ADRs, Domänenmodell, Bedrohungsmodell) sowie der erste Domänencode: gemeinsame Value Objects (Money, Email, typisierte IDs) und das Domänenmodell des Identity-Moduls (Organisationen, Benutzer). Sofern nicht anders angegeben, beschreiben alle folgenden Punkte den Zielzustand, nicht den aktuellen Stand.
 
 ## Demo-Szenario
 
@@ -47,7 +47,7 @@ backend/src/
 ├── Orders/        Kundenaufträge, Routenstopps, Fracht
 ├── Offers/        Frachtführer-Angebote, Zuweisungen, Ranking
 ├── Execution/     Transportausführung, Statusereignisse, Probleme
-├── Dokumente/     Dokumente, Versionen, Prüfung (POD, CMR, Rechnungen)
+├── Documents/     Dokumente, Versionen, Prüfung (POD, CMR, Rechnungen)
 ├── Finance/       Gebühren, Kosten, Forderungen, Verbindlichkeiten, Marge
 ├── Integrations/  FreightExchange-Provider (Ports & Adapter, initial als Mocks)
 └── Audit/         Audit-Log (nur anhängend/append-only)

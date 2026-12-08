@@ -5,7 +5,7 @@ System TMS (ang. *Transport Management System*) przeznaczony dla małych firm sp
 
 System obsługuje pełny cykl pojedynczego zlecenia: od zamówienia klienta, przez oferty przewoźników, przypisanie wykonawcy, śledzenie statusów realizacji i potwierdzenie dostawy (POD), aż po rozliczenie przychodów, kosztów przewoźnika i marży – z zachowaniem pełnej historii zmian (audytowalności).
 
-> **Status: wczesny szkielet projektu.** Obecnie dostępne są: konfiguracja środowiska Docker, potok CI, narzędzia do kontroli jakości (PHPStan, Deptrac, PHP CS Fixer), podstawowa struktura aplikacji w Vue oraz dokumentacja projektowa (ADR, model domenowy, model zagrożeń). Kod domenowy nie został jeszcze zaimplementowany. Wszystkie poniższe informacje opisują docelowy kształt systemu, a nie jego obecny stan (chyba że zaznaczono inaczej).
+> **Status: wczesna faza rozwoju.** Obecnie dostępne są: konfiguracja środowiska Docker, potok CI, narzędzia do kontroli jakości (PHPStan, Deptrac, PHP CS Fixer), podstawowa struktura aplikacji w Vue, dokumentacja projektowa (ADR, model domenowy, model zagrożeń) oraz pierwszy kod domenowy: współdzielone value objecty (Money, Email, typowane identyfikatory) i model domenowy modułu Identity (organizacje, użytkownicy). Wszystkie poniższe informacje opisują docelowy kształt systemu, a nie jego obecny stan (chyba że zaznaczono inaczej).
 
 ## Scenariusz demonstracyjny
 
