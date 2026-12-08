@@ -20,6 +20,6 @@ final class EmailTest extends TestCase
     public function testEmailNormalize(): void
     {
         $email = new Email(' Kam@wp.pl ');
-        self::assertSame('kam@wp.pl', $email->email());
+        self::assertSame('kam@wp.pl', $email->value());
     }
 }

@@ -17,7 +17,7 @@ final readonly class Email
         $this->email = $email;
     }
 
-    public function email(): string
+    public function value(): string
     {
         return $this->email;
     }

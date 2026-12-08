@@ -13,7 +13,7 @@ final class UserIdTest extends TestCase
     public function testFromStringWorking(): void
     {
         $usr = UserId::generate();
-        $restored = UserId::fromString($usr->id()->toString());
+        $restored = UserId::fromString($usr->value()->toString());
         self::assertTrue($usr->equals($restored));
     }
 

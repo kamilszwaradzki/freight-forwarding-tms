@@ -13,7 +13,7 @@ final class OrganizationIdTest extends TestCase
     public function testFromStringWorking(): void
     {
         $org = OrganizationId::generate();
-        $restored = OrganizationId::fromString($org->id()->toString());
+        $restored = OrganizationId::fromString($org->value()->toString());
         self::assertTrue($org->equals($restored));
     }
 

@@ -12,7 +12,7 @@ final readonly class OrganizationId
     {
     }
 
-    public function id(): Uuid
+    public function value(): Uuid
     {
         return $this->id;
     }
@@ -31,8 +31,8 @@ final readonly class OrganizationId
         return new self(Uuid::fromString($value));
     }
 
-    public function equals(self $value): bool
+    public function equals(self $otherOrgId): bool
     {
-        return $this->id()->equals($value->id());
+        return $this->value()->equals($otherOrgId->value());
     }
 }
