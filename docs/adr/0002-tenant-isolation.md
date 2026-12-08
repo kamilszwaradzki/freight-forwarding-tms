@@ -1,7 +1,7 @@
 # ADR 0002: Tenant isolation by organization id
 
 Date: 2026-12-01
-Status: proposed
+Status: accepted
 
 ## Context
 

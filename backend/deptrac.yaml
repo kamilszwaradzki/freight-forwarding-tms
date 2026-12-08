@@ -36,6 +36,8 @@ deptrac:
               value: '^App\\'
             - type: classLike
               value: '^BcMath\\'
+            - type: classLike
+              value: '^Symfony\\Component\\Uid\\'
   ruleset:
     Domain: ~
     Application:
