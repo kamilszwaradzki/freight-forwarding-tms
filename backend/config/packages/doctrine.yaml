@@ -59,6 +59,11 @@ doctrine:
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Audit/Infrastructure/Persistence/Doctrine/Mapping'
                 prefix: 'App\Audit\Domain\Model'
+            Shared:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Shared/Infrastructure/Persistence/Doctrine/Mapping'
+                prefix: 'App\Shared\Domain\Model'
 
 when@test:
     doctrine:

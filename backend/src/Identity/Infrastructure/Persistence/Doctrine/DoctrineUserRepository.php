@@ -8,22 +8,32 @@ use App\Identity\Domain\Model\User;
 use App\Identity\Domain\Repository\UserRepository;
 use App\Shared\Domain\Model\Email;
 use App\Shared\Domain\Model\UserId;
-use LogicException;
+use Doctrine\ORM\EntityManagerInterface;
 
-final class DoctrineUserRepository implements UserRepository
+final readonly class DoctrineUserRepository implements UserRepository
 {
+    public function __construct(
+        private EntityManagerInterface $entityManager,
+    ) {
+    }
+
     public function save(User $usr): void
     {
-        throw new LogicException('Not implemented yet.');
+        $this->entityManager->persist($usr);
+        $this->entityManager->flush();
     }
 
     public function byId(UserId $usrId): ?User
     {
-        throw new LogicException('Not implemented yet.');
+        return $this->entityManager->find(User::class, $usrId);
     }
 
     public function byEmail(Email $email): ?User
     {
-        throw new LogicException('Not implemented yet.');
+        return $this->entityManager
+            ->getRepository(User::class)
+            ->findOneBy([
+                'email.email' => $email->value(),
+            ]);
     }
 }

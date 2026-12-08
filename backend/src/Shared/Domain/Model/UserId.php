@@ -35,4 +35,9 @@ final readonly class UserId
     {
         return $this->value()->equals($otherUsrId->value());
     }
+
+    public function __toString(): string
+    {
+        return $this->id->toRfc4122();
+    }
 }

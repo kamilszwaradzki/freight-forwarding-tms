@@ -7,17 +7,23 @@ namespace App\Identity\Infrastructure\Persistence\Doctrine;
 use App\Identity\Domain\Model\Organization;
 use App\Identity\Domain\Repository\OrganizationRepository;
 use App\Shared\Domain\Model\OrganizationId;
-use LogicException;
+use Doctrine\ORM\EntityManagerInterface;
 
-final class DoctrineOrganizationRepository implements OrganizationRepository
+final readonly class DoctrineOrganizationRepository implements OrganizationRepository
 {
+    public function __construct(
+        private EntityManagerInterface $entityManager,
+    ) {
+    }
+
     public function save(Organization $org): void
     {
-        throw new LogicException('Not implemented yet.');
+        $this->entityManager->persist($org);
+        $this->entityManager->flush();
     }
 
     public function byId(OrganizationId $orgId): ?Organization
     {
-        throw new LogicException('Not implemented yet.');
+        return $this->entityManager->find(Organization::class, $orgId);
     }
 }

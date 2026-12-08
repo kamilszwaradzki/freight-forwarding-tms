@@ -35,4 +35,9 @@ final readonly class OrganizationId
     {
         return $this->value()->equals($otherOrgId->value());
     }
+
+    public function __toString(): string
+    {
+        return $this->id->toRfc4122();
+    }
 }
