@@ -4,11 +4,11 @@ Selected requirements that matter for this TMS, grouped by ASVS area. Fill in th
 
 | Area | Requirement (short) | Where | Status |
 | --- | --- | --- | --- |
-| Authentication | Passwords stored with an adaptive hash | `security.yaml` | planned |
-| Authentication | Brute force protection on login | login throttling | planned |
-| Authentication | Generic error on failed login (no user enumeration) | login controller test | planned |
-| Session | Cookie HttpOnly, Secure, SameSite | framework session config | planned |
-| Session | Session invalidated on logout and password change | Identity tests | planned |
+| Authentication | Passwords stored with an adaptive hash | `security.yaml` (`auto`: bcrypt or argon2) | configured |
+| Authentication | Brute force protection on login | login throttling, 429 after 5 failures (AuthControllerTest) | tested |
+| Authentication | Generic error on failed login (no user enumeration) | same 401 body for wrong password and unknown email (AuthControllerTest) | tested |
+| Session | Cookie HttpOnly, Secure, SameSite | framework session config | configured |
+| Session | Session invalidated on logout and password change | logout tested (AuthControllerTest); password change not built yet | planned |
 | Authorization | Deny by default | `access_control` | planned |
 | Authorization | Object-level checks on every resource (no IDOR) | Voters, `tests/Security` | planned |
 | Authorization | Function-level checks per role | role matrix tests | planned |

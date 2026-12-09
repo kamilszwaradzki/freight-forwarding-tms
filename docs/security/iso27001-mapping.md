@@ -13,13 +13,13 @@ A line moves to `tested` only together with the commit that adds the proof.
 | Annex A control | What the TMS does | Evidence | Status |
 | --- | --- | --- | --- |
 | 5.15 Access control | RBAC: forwarder, accounting, manager, admin; deny by default on `/api` | `security.yaml`, Voters | planned |
-| 5.17 Authentication information | Passwords hashed with Symfony `auto` (bcrypt/argon2), never logged | `security.yaml` | planned |
+| 5.17 Authentication information | Passwords hashed with Symfony `auto` (bcrypt/argon2), never logged | `security.yaml` | configured |
 | 5.18 Access rights | Admin manages users and roles inside own organization only | Identity module, tests | planned |
 | 5.33 Protection of records | Append-only audit log, POD versions kept | Audit module | planned |
 | 5.34 Privacy and protection of PII | Driver and contact data limited to what a transport needs; retention rules | data model, retention job | planned |
 | 8.2 Privileged access rights | Admin role separated, admin actions audited | Voters, audit log | planned |
 | 8.3 Information access restriction | Tenant isolation by organization; object-level checks | ADR 0002, `tests/Security` | planned |
-| 8.5 Secure authentication | Session cookie (HttpOnly, Secure, SameSite), login throttling | ADR 0005 | planned |
+| 8.5 Secure authentication | Session cookie (HttpOnly, Secure, SameSite), login throttling | ADR 0005, `AuthControllerTest` | tested |
 | 8.7 Protection against malware | Upload allow-list and MIME sniffing; AV scan as later option | Documents module | planned |
 | 8.8 Management of technical vulnerabilities | composer audit, npm audit, Trivy, Dependabot | `.github/` | configured |
 | 8.9 Configuration management | Config in code, env vars for secrets, `.env.example` without real secrets | repo | configured |
