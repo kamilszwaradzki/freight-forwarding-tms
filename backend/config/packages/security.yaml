@@ -3,10 +3,8 @@ security:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
 
     providers:
-        # Placeholder until the Identity module provides an entity user provider.
-        placeholder:
-            memory:
-                users: {}
+        identity_user_provider:
+            id: App\Identity\UI\Security\UserProvider
 
     firewalls:
         dev:
@@ -17,15 +15,24 @@ security:
             security: false
         main:
             lazy: true
-            provider: placeholder
+            provider: identity_user_provider
             stateless: false
             login_throttling:
                 max_attempts: 5
                 interval: '15 minutes'
+            json_login:
+                check_path: api_login
+                username_path: email
+                password_path: password
+                failure_handler: App\Identity\UI\Security\LoginFailureHandler
+            logout:
+                path: /api/logout
 
     access_control:
         - { path: ^/api/doc, roles: PUBLIC_ACCESS }
         - { path: ^/api/login, roles: PUBLIC_ACCESS }
+        - { path: ^/api/logout$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/me$, roles: IS_AUTHENTICATED }
         - { path: ^/api/health, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: ROLE_USER }
 

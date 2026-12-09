@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Unit\Identity\Infrastructure\Security;
+namespace App\Tests\Unit\Identity\UI\Security;
 
 use App\Identity\Domain\Model\Role;
 use App\Identity\Domain\Model\User;
-use App\Identity\Infrastructure\Security\SecurityUser;
+use App\Identity\UI\Security\SecurityUser;
 use App\Shared\Domain\Model\Email;
 use App\Shared\Domain\Model\OrganizationId;
 use App\Shared\Domain\Model\UserId;

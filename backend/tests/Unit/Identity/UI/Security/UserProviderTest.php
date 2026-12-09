@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Unit\Identity\Infrastructure\Security;
+namespace App\Tests\Unit\Identity\UI\Security;
 
 use App\Identity\Domain\Repository\UserRepository;
-use App\Identity\Infrastructure\Security\UserProvider;
+use App\Identity\UI\Security\UserProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 

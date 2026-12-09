@@ -3,7 +3,10 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    session:
+        cookie_samesite: lax
+        cookie_secure: auto
+        cookie_httponly: true
 
     #esi: true
     #fragments: true
@@ -13,7 +16,3 @@ when@test:
         test: true
         session:
             storage_factory_id: session.storage.factory.mock_file
-        cache:
-            pools:
-                cache.rate_limiter:
-                    adapter: cache.adapter.array

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Identity\Infrastructure\Security;
+namespace App\Identity\UI\Security;
 
 use App\Identity\Domain\Repository\UserRepository;
 use App\Shared\Domain\Model\Email;
