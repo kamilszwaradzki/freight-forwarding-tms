@@ -59,4 +59,31 @@ final class DoctrineUserRepositoryTest extends KernelTestCase
 
         $this->assertNull($users->byId(UserId::generate()));
     }
+
+    public function testReturnsNullWhenUserBelongsToDifferentOrganization(): void
+    {
+        $users = new DoctrineUserRepository($this->entityManager);
+
+        $organizationA = new Organization(OrganizationId::generate(), 'organization_a');
+        $organizationB = new Organization(OrganizationId::generate(), 'organization_b');
+
+        $userB = new User(
+            UserId::generate(),
+            $organizationB->id(),
+            new Email('user-b@example.com'),
+            'hashed-password',
+            Role::USER,
+        );
+
+        $users->save($userB);
+
+        $this->entityManager->clear();
+
+        $result = $users->byIdInOrganization(
+            $userB->id(),
+            $organizationA->id(),
+        );
+
+        self::assertNull($result);
+    }
 }

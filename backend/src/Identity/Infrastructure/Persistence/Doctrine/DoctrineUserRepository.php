@@ -7,6 +7,7 @@ namespace App\Identity\Infrastructure\Persistence\Doctrine;
 use App\Identity\Domain\Model\User;
 use App\Identity\Domain\Repository\UserRepository;
 use App\Shared\Domain\Model\Email;
+use App\Shared\Domain\Model\OrganizationId;
 use App\Shared\Domain\Model\UserId;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -35,5 +36,12 @@ final readonly class DoctrineUserRepository implements UserRepository
             ->findOneBy([
                 'email.email' => $email->value(),
             ]);
+    }
+
+    public function byIdInOrganization(UserId $id, OrganizationId $organizationId): ?User
+    {
+        return $this->entityManager
+            ->getRepository(User::class)
+            ->findOneBy(['id' => $id, 'organizationId' => $organizationId]);
     }
 }
