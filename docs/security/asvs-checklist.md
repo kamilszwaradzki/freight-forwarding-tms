@@ -9,8 +9,8 @@ Selected requirements that matter for this TMS, grouped by ASVS area. Fill in th
 | Authentication | Generic error on failed login (no user enumeration) | same 401 body for wrong password and unknown email (AuthControllerTest) | tested |
 | Session | Cookie HttpOnly, Secure, SameSite | framework session config | configured |
 | Session | Session invalidated on logout and password change | logout tested (AuthControllerTest); password change not built yet | planned |
-| Authorization | Deny by default | `access_control` | planned |
-| Authorization | Object-level checks on every resource (no IDOR) | Voters, `tests/Security` | planned |
+| Authorization | Deny by default | `access_control` (`^/api` needs `ROLE_USER`), `AuthControllerTest` | tested |
+| Authorization | Object-level checks on every resource (no IDOR) | tenant check in repositories + Doctrine tenant filter, `tests/Security` (users so far); voters planned | tested |
 | Authorization | Function-level checks per role | role matrix tests | planned |
 | Validation | Server-side validation of all input, allow-lists for enums | Application DTOs | planned |
 | Validation | No mass assignment: input DTOs, never entities | Application layer | planned |
