@@ -38,6 +38,8 @@ deptrac:
               value: '^BcMath\\'
             - type: classLike
               value: '^Symfony\\Component\\Uid\\'
+            - type: classLike
+              value: '^Doctrine\\Common\\Collections\\'
   ruleset:
     Domain: ~
     Application:
