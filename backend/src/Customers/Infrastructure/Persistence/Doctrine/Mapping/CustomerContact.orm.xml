@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                  https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Customers\Domain\Model\CustomerContact" table="customer_contacts">
+
+        <id name="id" type="customer_contact_id"/>
+        <field name="name" type="string" length="255"/>
+        <embedded name="email" class="App\Shared\Domain\Model\Email" use-column-prefix="false"/>
+        <field name="phone" type="phone_number" nullable="true" length="32"/>
+        <many-to-one field="customer" target-entity="App\Customers\Domain\Model\Customer" inversed-by="contacts">
+            <join-column name="customer_id" nullable="false" on-delete="CASCADE"/>
+        </many-to-one>
+    </entity>
+</doctrine-mapping>

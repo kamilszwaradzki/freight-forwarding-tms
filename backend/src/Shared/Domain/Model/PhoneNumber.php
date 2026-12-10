@@ -12,7 +12,7 @@ final readonly class PhoneNumber
     public function __construct(string $phoneNumber)
     {
         $phoneNumber = $this->normalize($phoneNumber);
-        if ('' === $phoneNumber || false === filter_var($phoneNumber, \FILTER_VALIDATE_REGEXP,
+        if ('' === $phoneNumber || mb_strlen($phoneNumber) > 32 || false === filter_var($phoneNumber, \FILTER_VALIDATE_REGEXP,
             ['options' => ['regexp' => "/^\+?(?=(?:[^\d]*\d){7,15}[^\d]*$)[\d\s().-]+$/"]])) {
             throw new InvalidPhoneNumber('Invalid phone number.');
         }

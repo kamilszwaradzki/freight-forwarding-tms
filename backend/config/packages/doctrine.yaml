@@ -5,6 +5,9 @@ doctrine:
         types:
             user_id: App\Shared\Infrastructure\Persistence\Doctrine\Type\UserIdType
             organization_id: App\Shared\Infrastructure\Persistence\Doctrine\Type\OrganizationIdType
+            customer_id: App\Shared\Infrastructure\Persistence\Doctrine\Type\CustomerIdType
+            customer_contact_id: App\Customers\Infrastructure\Persistence\Doctrine\Type\CustomerContactIdType
+            phone_number: App\Shared\Infrastructure\Persistence\Doctrine\Type\PhoneNumberType
     orm:
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
         auto_mapping: false

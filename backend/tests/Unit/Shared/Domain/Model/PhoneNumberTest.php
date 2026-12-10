@@ -17,6 +17,13 @@ final class PhoneNumberTest extends TestCase
         new PhoneNumber('123');
     }
 
+    public function testPhoneNumberExceededCharacterLimit(): void
+    {
+        $this->expectException(InvalidPhoneNumber::class);
+
+        new PhoneNumber('+48 '.str_repeat('1-', 15));
+    }
+
     public function testPhoneNumberNormalize(): void
     {
         $phoneNumber = new PhoneNumber(' +48123456789 ');
