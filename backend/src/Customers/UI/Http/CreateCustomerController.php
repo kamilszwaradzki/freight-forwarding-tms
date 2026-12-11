@@ -22,24 +22,20 @@ final readonly class CreateCustomerController
 
     #[Route('/customers', name: 'customers_create', methods: ['POST'])]
     public function __invoke(
-        #[MapRequestPayload] CreateCustomerRequest $request,
+        #[MapRequestPayload] CustomerRequest $request,
     ): JsonResponse {
         $id = CustomerId::generate();
 
-        $this->commandBus->dispatch(
-            new CreateCustomer(
-                $id,
-                $request->name,
-                '' === trim($request->vatId ?? '') ? null : trim($request->vatId),
-            ),
-        );
+        $this->commandBus->dispatch(new CreateCustomer(
+            $id,
+            $request->name,
+            $request->vatId(),
+        ));
 
         return new JsonResponse(
             ['id' => (string) $id],
             JsonResponse::HTTP_CREATED,
-            [
-                'Location' => '/api/customers/'.$id,
-            ],
+            ['Location' => '/api/customers/'.$id],
         );
     }
 }
