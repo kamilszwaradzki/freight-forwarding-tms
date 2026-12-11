@@ -63,7 +63,7 @@ Die Preise eines Spediteurs sowie die Kosten der Transportunternehmen sind Gesch
 
 - Mandantentrennung (Tenant Isolation): Spediteure haben keinen Zugriff auf die Daten anderer Spediteure; dies wird durch spezielle Tests zur mandantenübergreifenden Datensicherheit (Cross-Tenant-Abuse-Tests) überprüft.
 - Rollenbasierte Zugriffskontrolle (RBAC) mittels Symfony Voters (Rollen: Spediteur, Buchhaltung, Manager, Administrator).
-- Authentifizierung über Session-Cookies (Single-Origin-Prinzip); keine Speicherung von Tokens im `localStorage`; Schutz vor Brute-Force-Angriffen durch Login-Drosselung (Throttling).
+- Authentifizierung über Session-Cookies (Single-Origin-Prinzip); keine Speicherung von Tokens im `localStorage`; Schutz vor Brute-Force-Angriffen durch Login-Drosselung (Throttling); CSRF-Token im Header bei zustandsändernden Anfragen.
 - Dokumenten-Uploads: Validierung von Dateityp und -größe, Speicherung außerhalb des Web-Root-Verzeichnisses, zeitlich begrenzte Download-Links.
 - „Append-only“-Audit-Log (nur erweiterbares Protokoll) für Statusänderungen und finanzielle Anpassungen.
 - Integrationen: Timeouts, automatisierte Wiederholungsversuche (Retries) mit exponentiellem Backoff sowie Verwendung von Idempotenz-Schlüsseln.

@@ -63,7 +63,7 @@ Ceny spedytora oraz koszty przewoźników stanowią tajemnicę handlową, dlateg
 
 - Izolacja najemców (tenant isolation): dane jednego spedytora są całkowicie niedostępne dla innych; rozwiązanie zweryfikowano za pomocą testów sprawdzających odporność na dostęp nieuprawniony między najemcami.
 - Kontrola dostępu oparta na rolach (RBAC) z wykorzystaniem komponentu Symfony Voters (role: spedytor, księgowość, menedżer, administrator).
-- Uwierzytelnianie za pomocą plików cookie sesji w ramach jednej domeny (single origin); brak tokenów w pamięci lokalnej przeglądarki (localStorage); mechanizm ograniczania liczby prób logowania (throttling).
+- Uwierzytelnianie za pomocą plików cookie sesji w ramach jednej domeny (single origin); brak tokenów w pamięci lokalnej przeglądarki (localStorage); mechanizm ograniczania liczby prób logowania (throttling); token CSRF w nagłówku przy żądaniach zmieniających dane.
 - Przesyłanie dokumentów: walidacja typu i rozmiaru pliku, przechowywanie plików poza katalogiem głównym serwera WWW (web root), generowanie tymczasowych linków do pobierania.
 - Dziennik zdarzeń (audit log) typu „tylko do dopisywania” (append-only), rejestrujący zmiany statusów oraz edycje danych finansowych.
 - Integracje: limity czasu oczekiwania (timeouts), ponawianie prób z mechanizmem stopniowego zwiększania odstępów czasowych (backoff), stosowanie kluczy idempotentności.

@@ -63,7 +63,7 @@ A forwarder's prices and carrier costs are its commercial secret, so these contr
 
 - Tenant isolation: one forwarding company never sees another one's data, tested with cross-tenant abuse tests.
 - RBAC with Symfony Voters (forwarder, accounting, manager, admin).
-- Session cookie auth over a single origin, no tokens in localStorage, login throttling.
+- Session cookie auth over a single origin, no tokens in localStorage, login throttling, CSRF token header on state-changing requests.
 - Document uploads: type and size validation, storage outside the web root, short-lived download links.
 - Append-only audit log of status changes and financial edits.
 - Integrations: timeouts, retries with backoff, idempotency keys.

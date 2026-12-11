@@ -31,7 +31,7 @@ Browser ↔ nginx ↔ API · API ↔ PostgreSQL · worker ↔ PostgreSQL (queue)
 | T8 | Denial of service | Slow or failing exchange API blocks forwarders | Async via Messenger, timeouts, retry with backoff, failed queue | adapter test with forced timeout |
 | T9 | Information disclosure | Secrets in git or logs | gitleaks in CI, env vars, no request bodies with personal data in logs | CI |
 | T10 | Information disclosure | Vulnerable dependency | composer audit, npm audit, Trivy, Dependabot | CI |
-| T11 | Tampering | CSRF on state-changing requests with session cookie | SameSite=Lax cookie + CSRF token header | functional test |
+| T11 | Tampering | CSRF on state-changing requests with session cookie | SameSite=Lax cookie + `X-CSRF-Token` header on every unsafe `/api` request except login | `tests/Security/CsrfProtectionTest` |
 | T12 | Information disclosure | XSS stealing data in the SPA | Vue escaping by default, no `v-html` on user data, CSP header in prod | review + ZAP baseline |
 
 ## Open items
