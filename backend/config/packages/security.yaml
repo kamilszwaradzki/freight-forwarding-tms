@@ -34,6 +34,7 @@ security:
         - { path: ^/api/logout$, roles: PUBLIC_ACCESS }
         - { path: ^/api/me$, roles: IS_AUTHENTICATED }
         - { path: ^/api/health, roles: PUBLIC_ACCESS }
+        - { path: ^/api/csrf-token, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: ROLE_USER }
 
     role_hierarchy:

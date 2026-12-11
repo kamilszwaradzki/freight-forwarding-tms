@@ -6,41 +6,20 @@ namespace App\Tests\Integration\Customers;
 
 use App\Customers\Domain\Model\Customer;
 use App\Identity\Domain\Model\Role;
-use App\Identity\Domain\Model\User;
-use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Shared\Domain\Model\CustomerId;
-use App\Shared\Domain\Model\Email;
 use App\Shared\Domain\Model\OrganizationId;
-use App\Shared\Domain\Model\UserId;
-use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use App\Tests\Support\ApiTestHelpers;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
-use Symfony\Component\PasswordHasher\PasswordHasherInterface;
-use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
 final class CustomerControllerTest extends WebTestCase
 {
-    private EntityManagerInterface $entityManager;
-    private PasswordHasherInterface $hasher;
-    private KernelBrowser $client;
+    use ApiTestHelpers;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->client = static::createClient();
-
-        static::getContainer()
-            ->get('cache.rate_limiter')
-            ->clear();
-
-        $this->entityManager = static::getContainer()
-            ->get(EntityManagerInterface::class);
-
-        $this->hasher = static::getContainer()
-            ->get(PasswordHasherFactoryInterface::class)
-            ->getPasswordHasher(PasswordAuthenticatedUserInterface::class);
+        $this->setUpApiClient();
     }
 
     public function testCreatesCustomerAndRetrievesIt(): void
@@ -54,10 +33,12 @@ final class CustomerControllerTest extends WebTestCase
 
         $this->login('forwarder@example.com', $password);
 
+        $token = $this->csrfToken();
+
         $this->client->jsonRequest('POST', '/api/customers', [
             'name' => 'Acme Corporation',
             'vatId' => '1234567890',
-        ]);
+        ], ['HTTP_X_CSRF_TOKEN' => $token]);
 
         self::assertResponseStatusCodeSame(201);
 
@@ -107,10 +88,12 @@ final class CustomerControllerTest extends WebTestCase
 
         $this->login('forwarder@example.com', $password);
 
+        $token = $this->csrfToken();
+
         $this->client->jsonRequest('POST', '/api/customers', [
             'name' => '   ',
             'vatId' => null,
-        ]);
+        ], ['HTTP_X_CSRF_TOKEN' => $token]);
 
         self::assertResponseStatusCodeSame(422);
     }
@@ -221,6 +204,8 @@ final class CustomerControllerTest extends WebTestCase
 
         $this->login('forwarder@example.com', $password);
 
+        $token = $this->csrfToken();
+
         $this->client->jsonRequest(
             'PUT',
             '/api/customers/'.$customer->id(),
@@ -228,6 +213,7 @@ final class CustomerControllerTest extends WebTestCase
                 'name' => 'Updated name',
                 'vatId' => null,
             ],
+            ['HTTP_X_CSRF_TOKEN' => $token],
         );
 
         self::assertResponseStatusCodeSame(204);
@@ -267,6 +253,8 @@ final class CustomerControllerTest extends WebTestCase
 
         $this->login('forwarder@example.com', $password);
 
+        $token = $this->csrfToken();
+
         $this->client->jsonRequest(
             'PUT',
             '/api/customers/'.$customer->id(),
@@ -274,6 +262,7 @@ final class CustomerControllerTest extends WebTestCase
                 'name' => ' ',
                 'vatId' => null,
             ],
+            ['HTTP_X_CSRF_TOKEN' => $token],
         );
 
         self::assertResponseStatusCodeSame(422);
@@ -292,6 +281,8 @@ final class CustomerControllerTest extends WebTestCase
 
         $customerId = CustomerId::generate();
 
+        $token = $this->csrfToken();
+
         $this->client->jsonRequest(
             'PUT',
             '/api/customers/'.$customerId,
@@ -299,6 +290,7 @@ final class CustomerControllerTest extends WebTestCase
                 'name' => 'Updated name',
                 'vatId' => null,
             ],
+            ['HTTP_X_CSRF_TOKEN' => $token],
         );
 
         self::assertResponseStatusCodeSame(404);
@@ -457,10 +449,12 @@ final class CustomerControllerTest extends WebTestCase
 
         $this->login('forwarder@example.com', 'password');
 
+        $token = $this->csrfToken();
+
         $this->client->request(
             'PUT',
             '/api/customers/'.$customer->id(),
-            server: ['CONTENT_TYPE' => 'application/json'],
+            server: ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => $token],
             content: json_encode([
                 'name' => 'Updated Customer',
                 'vatId' => ' ',
@@ -481,40 +475,6 @@ final class CustomerControllerTest extends WebTestCase
             ], \JSON_THROW_ON_ERROR),
             (string) $this->client->getResponse()->getContent(),
         );
-    }
-
-    private function login(string $email, string $password): void
-    {
-        $this->client->jsonRequest('POST', '/api/login', [
-            'email' => $email,
-            'password' => $password,
-        ]);
-
-        self::assertResponseStatusCodeSame(200);
-    }
-
-    private function createUser(
-        string $email,
-        string $password,
-        Role $role,
-    ): User {
-        $hash = $this->hasher->hash($password);
-
-        $users = new DoctrineUserRepository($this->entityManager);
-
-        $user = new User(
-            UserId::generate(),
-            OrganizationId::generate(),
-            new Email($email),
-            $hash,
-            $role,
-        );
-
-        $users->save($user);
-
-        $this->entityManager->clear();
-
-        return $user;
     }
 
     private function persistCustomer(
