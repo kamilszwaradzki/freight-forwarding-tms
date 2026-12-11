@@ -11,9 +11,9 @@ Selected requirements that matter for this TMS, grouped by ASVS area. Fill in th
 | Session | Session invalidated on logout and password change | logout tested (AuthControllerTest); password change not built yet | planned |
 | Authorization | Deny by default | `access_control` (`^/api` needs `ROLE_USER`), `AuthControllerTest` | tested |
 | Authorization | Object-level checks on every resource (no IDOR) | tenant check in repositories + Doctrine tenant filter, `tests/Security` (users so far); voters planned | tested |
-| Authorization | Function-level checks per role | role matrix tests | planned |
-| Validation | Server-side validation of all input, allow-lists for enums | Application DTOs | planned |
-| Validation | No mass assignment: input DTOs, never entities | Application layer | planned |
+| Authorization | Function-level checks per role | `#[IsGranted]` on write endpoints, 403 for `ROLE_USER` (CustomerControllerTest); full role matrix planned | tested |
+| Validation | Server-side validation of all input, allow-lists for enums | request DTOs with Symfony Validator (`#[MapRequestPayload]`, `#[MapQueryString]`), 422 on invalid input (CustomerControllerTest, customers so far) | tested |
+| Validation | No mass assignment: input DTOs, never entities | request DTOs without id or organization fields, organization taken from `CurrentTenant` in handlers; abuse tests planned | configured |
 | File handling | Type, size and content checks on upload | Documents | planned |
 | File handling | Files stored outside web root, served with safe headers | Documents | planned |
 | API | Consistent error format, no stack traces in prod | exception listener | planned |

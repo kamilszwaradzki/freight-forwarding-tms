@@ -5,7 +5,7 @@ TMS (transport management system) for small asset-light freight forwarders: the 
 
 It covers one order end to end: customer order, carrier offers, assignment, execution statuses, proof of delivery (POD), revenue, carrier cost and margin, with a full audit trail.
 
-> **Status: early development.** What exists today: Docker setup, CI pipeline, QA configs (PHPStan, Deptrac, PHP CS Fixer), Vue skeleton, design docs (ADRs, domain model, threat model) and the first domain code: shared value objects (Money, Email, typed ids) and the Identity module (organizations, users) persisted in PostgreSQL through Doctrine, with session login (`json_login`), login throttling and tenant isolation covered by cross-tenant tests. Everything below describes the target, not the current state, unless marked otherwise.
+> **Status: early development.** What exists today: Docker setup, CI pipeline, QA configs (PHPStan, Deptrac, PHP CS Fixer), Vue skeleton, design docs (ADRs, domain model, threat model) and the first domain code: shared value objects (Money, Email, typed ids) and the Identity module (organizations, users) persisted in PostgreSQL through Doctrine, with session login (`json_login`), login throttling and tenant isolation covered by cross-tenant tests, and the Customers module (customers with contacts) with a JSON API to create, update, view and list customers with pagination, scoped to the logged-in user's organization. Everything below describes the target, not the current state, unless marked otherwise.
 
 ## Demo scenario
 
