@@ -4,42 +4,19 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration\Identity\UI\Http;
 
-use App\Identity\Domain\Model\Organization;
 use App\Identity\Domain\Model\Role;
-use App\Identity\Domain\Model\User;
-use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
-use App\Shared\Domain\Model\Email;
-use App\Shared\Domain\Model\OrganizationId;
-use App\Shared\Domain\Model\UserId;
-use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use App\Tests\Support\ApiTestHelpers;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
-use Symfony\Component\PasswordHasher\PasswordHasherInterface;
-use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
 final class AuthControllerTest extends WebTestCase
 {
-    private EntityManagerInterface $entityManager;
-    private PasswordHasherInterface $hasher;
-    private KernelBrowser $client;
+    use ApiTestHelpers;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->client = static::createClient();
-
-        static::getContainer()
-            ->get('cache.rate_limiter')
-            ->clear();
-
-        $this->entityManager = static::getContainer()
-            ->get(EntityManagerInterface::class);
-
-        $this->hasher = static::getContainer()
-            ->get(PasswordHasherFactoryInterface::class)
-            ->getPasswordHasher(PasswordAuthenticatedUserInterface::class);
+        $this->setUpApiClient();
     }
 
     public function testLoginReturnsUserWithoutPasswordHash(): void
@@ -146,33 +123,5 @@ final class AuthControllerTest extends WebTestCase
         ]);
 
         self::assertResponseStatusCodeSame(429);
-    }
-
-    private function createUser(
-        string $email,
-        string $password,
-    ): User {
-        $hash = $this->hasher->hash($password);
-
-        $users = new DoctrineUserRepository($this->entityManager);
-
-        $organization = new Organization(
-            OrganizationId::generate(),
-            'test_org'
-        );
-
-        $user = new User(
-            UserId::generate(),
-            $organization->id(),
-            new Email($email),
-            $hash,
-            Role::USER
-        );
-
-        $users->save($user);
-
-        $this->entityManager->clear();
-
-        return $user;
     }
 }
