@@ -93,4 +93,21 @@ trait ApiTestHelpers
 
         return $response['token'];
     }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function responseJson(): array
+    {
+        $response = json_decode(
+            (string) $this->client->getResponse()->getContent(),
+            true,
+            512,
+            \JSON_THROW_ON_ERROR,
+        );
+
+        self::assertIsArray($response);
+
+        return $response;
+    }
 }
