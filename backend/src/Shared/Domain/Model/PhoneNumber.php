@@ -9,11 +9,13 @@ final readonly class PhoneNumber
     /** @var non-empty-string */
     private string $phoneNumber;
 
+    public const PATTERN = "/^\+?(?=(?:[^\d]*\d){7,15}[^\d]*$)[\d\s().-]+$/";
+
     public function __construct(string $phoneNumber)
     {
         $phoneNumber = $this->normalize($phoneNumber);
         if ('' === $phoneNumber || mb_strlen($phoneNumber) > 32 || false === filter_var($phoneNumber, \FILTER_VALIDATE_REGEXP,
-            ['options' => ['regexp' => "/^\+?(?=(?:[^\d]*\d){7,15}[^\d]*$)[\d\s().-]+$/"]])) {
+            ['options' => ['regexp' => self::PATTERN]])) {
             throw new InvalidPhoneNumber('Invalid phone number.');
         }
         $this->phoneNumber = $phoneNumber;

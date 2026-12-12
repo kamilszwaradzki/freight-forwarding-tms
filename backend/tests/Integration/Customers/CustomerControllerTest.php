@@ -109,10 +109,14 @@ final class CustomerControllerTest extends WebTestCase
 
         $this->login('user@example.com', $password);
 
+        $token = $this->csrfToken();
+
         $this->client->jsonRequest('POST', '/api/customers', [
             'name' => 'Acme Corporation',
             'vatId' => null,
-        ]);
+        ],
+            ['HTTP_X_CSRF_TOKEN' => $token],
+        );
 
         self::assertResponseStatusCodeSame(403);
     }
@@ -318,6 +322,8 @@ final class CustomerControllerTest extends WebTestCase
 
         $this->login('user@example.com', $password);
 
+        $token = $this->csrfToken();
+
         $this->client->jsonRequest(
             'PUT',
             '/api/customers/'.$customer->id(),
@@ -325,6 +331,7 @@ final class CustomerControllerTest extends WebTestCase
                 'name' => 'Updated name',
                 'vatId' => null,
             ],
+            ['HTTP_X_CSRF_TOKEN' => $token],
         );
 
         self::assertResponseStatusCodeSame(403);
