@@ -95,6 +95,18 @@ trait ApiTestHelpers
     }
 
     /**
+     * Requests leave the tenant filter enabled for the logged-in organization; test assertions must see all rows.
+     */
+    private function disableTenantFilter(): void
+    {
+        $filters = $this->entityManager->getFilters();
+
+        if ($filters->isEnabled('tenant')) {
+            $filters->disable('tenant');
+        }
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function responseJson(): array
