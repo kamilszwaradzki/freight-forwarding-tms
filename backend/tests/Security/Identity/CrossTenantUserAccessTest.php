@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Security\Identity;
 
-use App\Identity\Domain\Model\Organization;
-use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineOrganizationRepository;
-use App\Shared\Domain\Model\OrganizationId;
+use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Shared\Domain\Model\UserId;
 use App\Tests\Support\ApiTestHelpers;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -16,11 +15,19 @@ final class CrossTenantUserAccessTest extends WebTestCase
 {
     use ApiTestHelpers;
 
+    private EntityManagerInterface $entityManager;
+
+    private DoctrineUserRepository $userRepository;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->setUpApiClient();
+
+        $this->entityManager = static::getContainer()->get(EntityManagerInterface::class);
+
+        $this->userRepository = new DoctrineUserRepository($this->entityManager);
     }
 
     public function testForeignUserIsIndistinguishableFromNonexistent(): void
@@ -76,14 +83,5 @@ final class CrossTenantUserAccessTest extends WebTestCase
 
         self::assertSame((string) $user->id(), $response['id']);
         self::assertArrayNotHasKey('passwordHash', $response);
-    }
-
-    private function createOrganization(string $name): Organization
-    {
-        $organization = new Organization(OrganizationId::generate(), $name);
-
-        new DoctrineOrganizationRepository($this->entityManager)->save($organization);
-
-        return $organization;
     }
 }
