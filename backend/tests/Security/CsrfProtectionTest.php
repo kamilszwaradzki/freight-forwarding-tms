@@ -7,20 +7,30 @@ namespace App\Tests\Security;
 use App\Customers\Domain\Model\Customer;
 use App\Identity\Domain\Model\Role;
 use App\Identity\Domain\Model\User;
+use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Shared\Domain\Model\CustomerId;
 use App\Shared\Domain\Model\OrganizationId;
 use App\Tests\Support\ApiTestHelpers;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class CsrfProtectionTest extends WebTestCase
 {
     use ApiTestHelpers;
 
+    private EntityManagerInterface $entityManager;
+
+    private DoctrineUserRepository $userRepository;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->setUpApiClient();
+
+        $this->entityManager = static::getContainer()->get(EntityManagerInterface::class);
+
+        $this->userRepository = new DoctrineUserRepository($this->entityManager);
     }
 
     public function testRejectsPostWithoutCsrfToken(): void

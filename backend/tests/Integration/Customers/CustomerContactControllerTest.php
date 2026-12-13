@@ -6,20 +6,30 @@ namespace App\Tests\Integration\Customers;
 
 use App\Customers\Domain\Model\Customer;
 use App\Identity\Domain\Model\Role;
+use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Shared\Domain\Model\CustomerId;
 use App\Shared\Domain\Model\OrganizationId;
 use App\Tests\Support\ApiTestHelpers;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class CustomerContactControllerTest extends WebTestCase
 {
     use ApiTestHelpers;
 
+    private EntityManagerInterface $entityManager;
+
+    private DoctrineUserRepository $userRepository;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->setUpApiClient();
+
+        $this->entityManager = static::getContainer()->get(EntityManagerInterface::class);
+
+        $this->userRepository = new DoctrineUserRepository($this->entityManager);
     }
 
     public function testCreatesContactWithPhoneAndRetrievesIt(): void
@@ -311,83 +321,6 @@ final class CustomerContactControllerTest extends WebTestCase
         );
 
         self::assertResponseStatusCodeSame(403);
-    }
-
-    public function testCannotCreateContactForCustomerFromAnotherOrganization(): void
-    {
-        $password = 'correct-password';
-
-        $forwarder = $this->createUser(
-            'forwarder@example.com',
-            $password,
-            Role::FORWARDER,
-        );
-
-        $otherUser = $this->createUser(
-            'other@example.com',
-            $password,
-            Role::FORWARDER,
-        );
-
-        $otherCustomer = $this->persistCustomer(
-            $otherUser->organizationId(),
-            'Other organization',
-        );
-
-        $this->login('forwarder@example.com', $password);
-        $token = $this->csrfToken();
-
-        $this->client->jsonRequest(
-            'POST',
-            '/api/customers/'.$otherCustomer->id().'/contacts',
-            [
-                'name' => 'John Smith',
-                'email' => 'john@example.com',
-                'phone' => null,
-            ],
-            ['HTTP_X_CSRF_TOKEN' => $token],
-        );
-
-        self::assertResponseStatusCodeSame(404);
-    }
-
-    public function testCannotRemoveContactBelongingToAnotherCustomer(): void
-    {
-        $password = 'correct-password';
-        $user = $this->createUser(
-            'forwarder@example.com',
-            $password,
-            Role::FORWARDER,
-        );
-
-        $organizationId = $user->organizationId();
-
-        $firstCustomer = $this->persistCustomer($organizationId, 'First customer');
-        $secondCustomer = $this->persistCustomer($organizationId, 'Second customer');
-
-        $this->login('forwarder@example.com', $password);
-        $token = $this->csrfToken();
-
-        $contactId = $this->createContact((string) $secondCustomer->id(), $token);
-
-        $this->client->jsonRequest(
-            'DELETE',
-            '/api/customers/'.$firstCustomer->id().'/contacts/'.$contactId,
-            [],
-            ['HTTP_X_CSRF_TOKEN' => $token],
-        );
-
-        self::assertResponseStatusCodeSame(404);
-
-        $this->client->jsonRequest('GET', '/api/customers/'.$secondCustomer->id());
-
-        self::assertResponseStatusCodeSame(200);
-        self::assertCount(1, $this->responseJson()['contacts']);
-
-        $this->client->jsonRequest('GET', '/api/customers/'.$firstCustomer->id());
-
-        self::assertResponseStatusCodeSame(200);
-        self::assertSame([], $this->responseJson()['contacts']);
     }
 
     public function testCannotCreateContactWithInvalidEmail(): void

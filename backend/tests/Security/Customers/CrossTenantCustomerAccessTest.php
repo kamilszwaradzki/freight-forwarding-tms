@@ -8,11 +8,13 @@ use App\Customers\Domain\Model\Customer;
 use App\Customers\Domain\Model\CustomerContactId;
 use App\Customers\Infrastructure\Persistence\Doctrine\DoctrineCustomerRepository;
 use App\Identity\Domain\Model\Role;
+use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Shared\Domain\Model\CustomerId;
 use App\Shared\Domain\Model\Email;
 use App\Shared\Domain\Model\OrganizationId;
 use App\Shared\Domain\Model\PhoneNumber;
 use App\Tests\Support\ApiTestHelpers;
+use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,11 +23,17 @@ final class CrossTenantCustomerAccessTest extends WebTestCase
 {
     use ApiTestHelpers;
 
+    private EntityManagerInterface $entityManager;
+
+    private DoctrineUserRepository $userRepository;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->setUpApiClient();
+
+        $this->userRepository = new DoctrineUserRepository($this->entityManager);
     }
 
     /**

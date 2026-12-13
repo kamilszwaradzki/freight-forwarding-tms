@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Support;
 
+use App\Identity\Domain\Model\Organization;
 use App\Identity\Domain\Model\Role;
 use App\Identity\Domain\Model\User;
-use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
+use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineOrganizationRepository;
 use App\Shared\Domain\Model\Email;
 use App\Shared\Domain\Model\OrganizationId;
 use App\Shared\Domain\Model\UserId;
@@ -45,7 +46,7 @@ trait ApiTestHelpers
 
     private function createUser(
         string $email,
-        string $password,
+        string $password = 'test-password-hash',
         Role $role = Role::USER,
         ?OrganizationId $organizationId = null,
     ): User {
@@ -57,11 +58,20 @@ trait ApiTestHelpers
             $role,
         );
 
-        new DoctrineUserRepository($this->entityManager)->save($user);
+        $this->userRepository->save($user);
 
         $this->entityManager->clear();
 
         return $user;
+    }
+
+    private function createOrganization(string $name): Organization
+    {
+        $organization = new Organization(OrganizationId::generate(), $name);
+
+        new DoctrineOrganizationRepository($this->entityManager)->save($organization);
+
+        return $organization;
     }
 
     private function login(string $email, string $password): void
