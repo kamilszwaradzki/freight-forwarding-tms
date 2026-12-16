@@ -69,6 +69,7 @@ final class AddressTest extends TestCase
         yield 'postal code starting with dash' => [null, '-10115', 'Berlin', 'DE'];
         yield 'postal code too long' => [null, '12345678901', 'Berlin', 'DE'];
         yield 'empty city' => [null, '10115', '', 'DE'];
+        yield 'city too long' => [null, '10115', str_repeat('a', 256), 'DE'];
         yield 'blank city' => [null, '10115', '   ', 'DE'];
         yield 'three-letter country' => [null, '10115', 'Berlin', 'DEU'];
         yield 'one-letter country' => [null, '10115', 'Berlin', 'D'];

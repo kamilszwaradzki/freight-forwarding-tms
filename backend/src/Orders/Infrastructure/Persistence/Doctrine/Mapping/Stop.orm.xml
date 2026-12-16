@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                  https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <embeddable name="App\Orders\Domain\Model\Stop">
+        <field name="stopType" type="string" length="20" enum-type="App\Orders\Domain\Model\StopType"/>
+        <embedded name="address" class="App\Orders\Domain\Model\Address"/>
+        <embedded name="timeWindow" class="App\Orders\Domain\Model\TimeWindow"/>
+    </embeddable>
+</doctrine-mapping>

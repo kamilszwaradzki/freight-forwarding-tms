@@ -29,6 +29,9 @@ final readonly class Address
         if ('' === $city) {
             throw new InvalidAddress('Invalid city.');
         }
+        if (mb_strlen($city) > 255) {
+            throw new InvalidAddress('City must have maximum 255 characters.');
+        }
         $this->city = $city;
 
         $countryCode = strtoupper($this->normalize($countryCode));
