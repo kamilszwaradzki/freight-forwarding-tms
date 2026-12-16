@@ -33,20 +33,7 @@ final class CustomerOrder
         $this->replaceRoute($stops);
         $this->replaceCargo($cargos);
 
-        if (isset($customerReference)) {
-            $customerReference = trim($customerReference);
-            if (mb_strlen($customerReference) > 50) {
-                throw new InvalidCustomerReference('Customer reference width should have maximum 50 characters.');
-            }
-
-            if ('' !== $customerReference) {
-                $this->customerReference = $customerReference;
-            } else {
-                $this->customerReference = null;
-            }
-        } else {
-            $this->customerReference = null;
-        }
+        $this->changeCustomerReference($customerReference);
     }
 
     public function id(): CustomerOrderId
@@ -153,5 +140,23 @@ final class CustomerOrder
     public function changeTrailerType(TrailerType $newTrailerType): void
     {
         $this->trailerType = $newTrailerType;
+    }
+
+    public function changeCustomerReference(?string $newCustomerReference): void
+    {
+        if (isset($newCustomerReference)) {
+            $newCustomerReference = trim($newCustomerReference);
+            if (mb_strlen($newCustomerReference) > 50) {
+                throw new InvalidCustomerReference('Customer reference width should have maximum 50 characters.');
+            }
+
+            if ('' !== $newCustomerReference) {
+                $this->customerReference = $newCustomerReference;
+            } else {
+                $this->customerReference = null;
+            }
+        } else {
+            $this->customerReference = null;
+        }
     }
 }

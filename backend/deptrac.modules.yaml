@@ -56,6 +56,7 @@ deptrac:
       - Shared
     Customers:
       - Shared
+      - Orders   # implements Orders' CustomerDirectory port
     Carriers:
       - Shared
     Orders:
