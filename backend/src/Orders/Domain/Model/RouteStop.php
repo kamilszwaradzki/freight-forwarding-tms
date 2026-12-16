@@ -6,13 +6,13 @@ namespace App\Orders\Domain\Model;
 
 final readonly class RouteStop
 {
-    public function __construct(private RouteStopId $routeStopId, private CustomerOrder $customerOrder, private int $position, private Stop $stop)
+    public function __construct(private RouteStopId $id, private CustomerOrder $customerOrder, private int $position, private Stop $stop)
     {
     }
 
     public function id(): RouteStopId
     {
-        return $this->routeStopId;
+        return $this->id;
     }
 
     public function customerOrder(): CustomerOrder

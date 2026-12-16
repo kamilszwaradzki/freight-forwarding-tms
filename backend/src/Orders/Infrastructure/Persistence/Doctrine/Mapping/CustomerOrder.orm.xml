@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                  https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Orders\Domain\Model\CustomerOrder" table="customer_orders">
+        <indexes>
+            <index name="idx_customer_orders_organization_id" columns="organization_id"/>
+        </indexes>
+
+        <id name="id" type="customer_order_id"/>
+        <field name="organizationId" type="organization_id"/>
+        <field name="customerId" type="customer_id"/>
+        <field name="trailerType" type="string" length="20" enum-type="App\Shared\Domain\Model\TrailerType"/>
+        <field name="customerReference" type="string" nullable="true" length="50"/>
+        <one-to-many field="stops" target-entity="App\Orders\Domain\Model\RouteStop"
+                    mapped-by="customerOrder" orphan-removal="true">
+            <cascade><cascade-persist/></cascade>
+            <order-by>
+                <order-by-field name="position" direction="ASC"/>
+            </order-by>
+        </one-to-many>
+        <one-to-many field="cargos" target-entity="App\Orders\Domain\Model\CargoItem"
+                    mapped-by="customerOrder" orphan-removal="true">
+            <cascade><cascade-persist/></cascade>
+            <order-by>
+                <order-by-field name="id" direction="ASC"/>
+            </order-by>
+        </one-to-many>
+    </entity>
+</doctrine-mapping>
