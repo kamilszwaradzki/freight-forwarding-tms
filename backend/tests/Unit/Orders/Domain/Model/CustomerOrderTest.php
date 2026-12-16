@@ -254,6 +254,48 @@ final class CustomerOrderTest extends TestCase
         $this->order($this->validRoute(), str_repeat('a', 51));
     }
 
+    public function testChangesCustomerReference(): void
+    {
+        $order = $this->order($this->validRoute(), 'PO-1');
+
+        $order->changeCustomerReference(' PO-2 ');
+
+        self::assertSame('PO-2', $order->customerReference());
+    }
+
+    /**
+     * @return iterable<string, array{?string}>
+     */
+    public static function emptyCustomerReferences(): iterable
+    {
+        yield 'null' => [null];
+        yield 'empty' => [''];
+        yield 'blank' => ['   '];
+    }
+
+    #[DataProvider('emptyCustomerReferences')]
+    public function testClearsCustomerReference(?string $reference): void
+    {
+        $order = $this->order($this->validRoute(), 'PO-1');
+
+        $order->changeCustomerReference($reference);
+
+        self::assertNull($order->customerReference());
+    }
+
+    public function testRejectedCustomerReferenceChangeKeepsPreviousValue(): void
+    {
+        $order = $this->order($this->validRoute(), 'PO-1');
+
+        try {
+            $order->changeCustomerReference(str_repeat('a', 51));
+            self::fail('Expected InvalidCustomerReference.');
+        } catch (InvalidCustomerReference) {
+        }
+
+        self::assertSame('PO-1', $order->customerReference());
+    }
+
     /**
      * @return list<Stop>
      */
