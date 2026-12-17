@@ -8,6 +8,7 @@ use App\Identity\Domain\Model\Organization;
 use App\Identity\Domain\Model\Role;
 use App\Identity\Domain\Model\User;
 use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineOrganizationRepository;
+use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Shared\Domain\Model\Email;
 use App\Shared\Domain\Model\OrganizationId;
 use App\Shared\Domain\Model\UserId;
@@ -58,7 +59,7 @@ trait ApiTestHelpers
             $role,
         );
 
-        $this->userRepository->save($user);
+        new DoctrineUserRepository($this->entityManager)->save($user);
 
         $this->entityManager->clear();
 

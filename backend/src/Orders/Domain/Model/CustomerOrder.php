@@ -78,9 +78,7 @@ final class CustomerOrder
      */
     public function replaceRoute(array $routeStops): void
     {
-        if (false === $this->validateRoute($routeStops)) {
-            throw new InvalidRoute();
-        }
+        $this->assertValidRoute($routeStops);
 
         $this->stops->clear();
 
@@ -92,21 +90,22 @@ final class CustomerOrder
     /**
      * @param list<Stop> $routeStops
      */
-    private function validateRoute(array $routeStops): bool
+    private function assertValidRoute(array $routeStops): void
     {
         if (\count($routeStops) < 2) {
-            return false;
+            throw new InvalidRoute('Route must have at least two stops.');
         }
-        if (!(StopType::Loading === $routeStops[0]->stopType() && StopType::Unloading === $routeStops[array_key_last($routeStops)]->stopType())) {
-            return false;
+        if (StopType::Loading !== $routeStops[0]->stopType()) {
+            throw new InvalidRoute('Route must start with a loading stop.');
+        }
+        if (StopType::Unloading !== $routeStops[array_key_last($routeStops)]->stopType()) {
+            throw new InvalidRoute('Route must end with an unloading stop.');
         }
         for ($i = 0; $i < \count($routeStops) - 1; ++$i) {
             if ($routeStops[$i + 1]->timeWindow()->to() <= $routeStops[$i]->timeWindow()->from()) {
-                return false;
+                throw new InvalidRoute(\sprintf('Time window of stop %d must not end before stop %d starts.', $i + 2, $i + 1));
             }
         }
-
-        return true;
     }
 
     /**
@@ -114,8 +113,8 @@ final class CustomerOrder
      */
     public function replaceCargo(array $cargoItems): void
     {
-        if (false === $this->validateCargo($cargoItems)) {
-            throw new InvalidCargo();
+        if ([] === $cargoItems) {
+            throw new InvalidCargo('Order must have at least one cargo item.');
         }
 
         $this->cargos->clear();
@@ -123,18 +122,6 @@ final class CustomerOrder
         foreach ($cargoItems as $cargo) {
             $this->cargos->add(new CargoItem(CargoItemId::generate(), $this, $cargo));
         }
-    }
-
-    /**
-     * @param list<Cargo> $cargoItems
-     */
-    private function validateCargo(array $cargoItems): bool
-    {
-        if (\count($cargoItems) < 1) {
-            return false;
-        }
-
-        return true;
     }
 
     public function changeTrailerType(TrailerType $newTrailerType): void
@@ -147,7 +134,7 @@ final class CustomerOrder
         if (isset($newCustomerReference)) {
             $newCustomerReference = trim($newCustomerReference);
             if (mb_strlen($newCustomerReference) > 50) {
-                throw new InvalidCustomerReference('Customer reference width should have maximum 50 characters.');
+                throw new InvalidCustomerReference('Customer reference must have at most 50 characters.');
             }
 
             if ('' !== $newCustomerReference) {

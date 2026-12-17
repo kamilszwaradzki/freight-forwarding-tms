@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Security\Identity;
 
-use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Shared\Domain\Model\UserId;
 use App\Tests\Support\ApiTestHelpers;
 use Doctrine\ORM\EntityManagerInterface;
@@ -17,8 +16,6 @@ final class CrossTenantUserAccessTest extends WebTestCase
 
     private EntityManagerInterface $entityManager;
 
-    private DoctrineUserRepository $userRepository;
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -26,8 +23,6 @@ final class CrossTenantUserAccessTest extends WebTestCase
         $this->setUpApiClient();
 
         $this->entityManager = static::getContainer()->get(EntityManagerInterface::class);
-
-        $this->userRepository = new DoctrineUserRepository($this->entityManager);
     }
 
     public function testForeignUserIsIndistinguishableFromNonexistent(): void

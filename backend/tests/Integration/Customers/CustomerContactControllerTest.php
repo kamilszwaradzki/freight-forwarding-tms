@@ -6,7 +6,6 @@ namespace App\Tests\Integration\Customers;
 
 use App\Customers\Domain\Model\Customer;
 use App\Identity\Domain\Model\Role;
-use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Shared\Domain\Model\CustomerId;
 use App\Shared\Domain\Model\OrganizationId;
 use App\Tests\Support\ApiTestHelpers;
@@ -19,8 +18,6 @@ final class CustomerContactControllerTest extends WebTestCase
 
     private EntityManagerInterface $entityManager;
 
-    private DoctrineUserRepository $userRepository;
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -28,8 +25,6 @@ final class CustomerContactControllerTest extends WebTestCase
         $this->setUpApiClient();
 
         $this->entityManager = static::getContainer()->get(EntityManagerInterface::class);
-
-        $this->userRepository = new DoctrineUserRepository($this->entityManager);
     }
 
     public function testCreatesContactWithPhoneAndRetrievesIt(): void

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\Integration\Identity\UI\Http;
 
 use App\Identity\Domain\Model\Role;
-use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Tests\Support\ApiTestHelpers;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -16,8 +15,6 @@ final class AuthControllerTest extends WebTestCase
 
     private EntityManagerInterface $entityManager;
 
-    private DoctrineUserRepository $userRepository;
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -25,8 +22,6 @@ final class AuthControllerTest extends WebTestCase
         $this->setUpApiClient();
 
         $this->entityManager = static::getContainer()->get(EntityManagerInterface::class);
-
-        $this->userRepository = new DoctrineUserRepository($this->entityManager);
     }
 
     public function testLoginReturnsUserWithoutPasswordHash(): void

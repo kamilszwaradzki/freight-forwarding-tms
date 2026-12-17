@@ -8,7 +8,6 @@ use App\Customers\Domain\Model\Customer;
 use App\Customers\Domain\Model\CustomerContactId;
 use App\Customers\Infrastructure\Persistence\Doctrine\DoctrineCustomerRepository;
 use App\Identity\Domain\Model\Role;
-use App\Identity\Infrastructure\Persistence\Doctrine\DoctrineUserRepository;
 use App\Shared\Domain\Model\CustomerId;
 use App\Shared\Domain\Model\Email;
 use App\Shared\Domain\Model\OrganizationId;
@@ -25,15 +24,11 @@ final class CrossTenantCustomerAccessTest extends WebTestCase
 
     private EntityManagerInterface $entityManager;
 
-    private DoctrineUserRepository $userRepository;
-
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->setUpApiClient();
-
-        $this->userRepository = new DoctrineUserRepository($this->entityManager);
     }
 
     /**
